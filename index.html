@@ -7,7 +7,7 @@
 <meta name="description" content="漫画の原稿を複数ページ並べて確認できる Windows 用ビューア、9P_Viewer のテスト版です。">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>9P_Viewer v2.1.08｜Windows 版ダウンロード（テスト版）</title>
+<title>9P_Viewer v2.1.09｜Windows 版ダウンロード（テスト版）</title>
 <link rel="icon" href="files/icon.ico">
 <style>
 *{box-sizing:border-box}
@@ -75,43 +75,47 @@ li{text-wrap:pretty}
     <div class="illustration"><img src="files/Inst.bmp" width="191" height="290" alt=""></div>
     <div class="copy">
       <p class="kind">漫画制作用マルチページビューア</p>
-      <h1 id="product">9P_Viewer <span>v2.1.08</span></h1>
-      <a class="get" id="get" href="files/9P_Viewer_Setup_v2.1.08_x64.exe" download="9P_Viewer_Setup_v2.1.08_x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Windows 版をダウンロード</a>
-      <p class="fileinfo"><span>9P_Viewer_Setup_v2.1.08_x64.exe</span><span>419 KB</span></p>
+      <h1 id="product">9P_Viewer <span>v2.1.09</span></h1>
+      <a class="get" id="get" href="https://github.com/9pviewer/9P_Viewer/archive/refs/heads/v2.1.09-x64.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Windows 版をダウンロード</a>
+      <p class="fileinfo"><span>ZIP・約258 MB</span><span>DEMO原稿と単ページ画像50枚を同梱</span></p>
     </div>
   </section>
   <div class="bodycols">
     <section>
       <h2>今回の変更点</h2>
       <ul>
-        <li>原稿を開くときに全ページの表示を準備します。離れたページに飛んでも、切り替えた瞬間から細部を確認できます。</li>
-        <li>インストール完了時に、デスクトップにショートカットを作るか選べます。</li>
+        <li>最大化や幅合わせでウィンドウが滑らかに動きます。ページ送りは今までどおり瞬時に切り替わります。</li>
+        <li>GIFに対応しました。アニメーションGIFは最初の1コマを静止画として表示します。</li>
+        <li>最新版をお使いの場合も、更新確認の画面にバージョン番号が表示されます。</li>
       </ul>
     </section>
     <section>
       <h2>インストール方法</h2>
       <ol>
-        <li>9P_Viewer を閉じ、ダウンロードした <strong>Setup</strong> を開きます。</li>
-        <li>2.1 系からの更新は<strong>同じ場所に上書き</strong>します。アンインストールすると設定が消えます。</li>
-        <li>［完了］を押し、起動後に左上の <strong>v2.1.08</strong> を確認します。</li>
+        <li>ZIPを右クリックして<strong>［すべて展開］</strong>を選びます。</li>
+        <li>9P_Viewer を閉じ、展開先の <strong>Setup</strong> を開きます。2.1 系からは同じ場所に上書きしてください。先にアンインストールすると設定が消えます。</li>
+        <li>起動したら<strong>「単ページチェック用」</strong>フォルダを画面へドラッグ＆ドロップします。</li>
       </ol>
     </section>
   </div>
   <details>
-    <summary>原稿の開き方</summary>
+    <summary>DEMOデータと自分の画像の開き方</summary>
     <div class="inner">
-      <p>原稿画像の入ったフォルダをウィンドウにドロップするか、［ファイル］の［フォルダを選択］から開きます。</p>
-      <p>JPEG・PNG・BMP に対応しています。ファイル名に 001 からの 3 桁の連番を付け、画像を偶数枚用意してください。初回の案内にある DEMO 原稿は、今回のテスト版には付属しません。</p>
+      <p>「単ページチェック用」は9P_Viewerで開けるJPEG画像50枚です。「9P_Viewer_DEMO」はCLIP STUDIO PAINT用の原稿です。</p>
+      <p>画像フォルダはドラッグ＆ドロップのほか、［ファイル］の［フォルダを選択］（Ctrl+O）からも開けます。</p>
+      <p>対応形式は .jpg .jpeg .png .gif .bmp です。ファイル名には001からの3桁の連番を付け、偶数枚を同じフォルダに入れてください。</p>
     </div>
   </details>
   <details>
     <summary>ファイル情報</summary>
     <div class="inner">
-      <p>9P_Viewer_Setup_v2.1.08_x64.exe　428,816 バイト</p>
-      <p>SHA-256<br><code>cd0abd0be82f1441b20c1161641103fd2aea7a637c21be7a9fd03ab123205530</code></p>
+      <p>ダウンロードするファイル　9P_Viewer-2.1.09-x64.zip</p>
+      <p>ZIP内のインストーラー　9P_Viewer_Setup_v2.1.09_x64.exe（431,097 バイト）</p>
+      <p>インストーラーの SHA-256<br><code>96863a59e0a5e474877bb8334e2717f22d53f717109fc6ef5637216a21eca55e</code></p>
+      <p>インストーラーには電子署名がありません。配布元とファイル名を確認し、判断に迷う場合は実行をお控えください。</p>
     </div>
   </details>
-  <footer><span>© 2026 Kohakunoyari STUDIO inc.</span><span>9P_Viewer　v2.1.08</span></footer>
+  <footer><span>© 2026 Kohakunoyari STUDIO inc.</span><span>9P_Viewer　v2.1.09</span></footer>
 </main>
 </body>
 </html>
