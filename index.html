@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="漫画の原稿を複数ページ並べて確認できる Windows 用ビューア、9P_Viewer のテスト版です。">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>9P_Viewer v2.1.08｜Windows 版ダウンロード（テスト版）</title>
+<link rel="icon" href="files/icon.ico">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--text:#eee;--sub:#b5b9c0;--rule:#383a3d;--accent:#93c7ff;--paper:#222;--blue:#0964bc}
+body{margin:0;background:#151617;color:var(--text);font:16px/1.75 "Segoe UI",Meiryo,"Noto Sans CJK JP",sans-serif;-webkit-font-smoothing:antialiased}
+a{font:inherit;color:inherit}
+a:focus-visible,summary:focus-visible{outline:2px solid #acd2ff;outline-offset:4px}
+summary:hover{color:#fff}
+.wrap{width:min(888px,100% - 80px);margin:auto}
+header{border-bottom:1px solid #303235}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px}
+.brand{display:flex;align-items:center;gap:11px;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;font-weight:600;letter-spacing:.2px}
+.brand img{width:31px;height:31px}
+.edition{font-size:14px;color:#acccf2;display:flex;gap:12px;align-items:center}
+.edition span{font-size:13px;padding-left:12px;color:#b0b6be;line-height:1.25;border-left:1px solid #53575e}
+main{padding-top:clamp(25px,5.4vh,56px)}
+.hero{display:flex;background:var(--paper);border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #ffffff10,0 10px 36px #0002}
+.illustration{width:25%;flex:none;display:flex;align-items:center;justify-content:center;background:#074485}
+.illustration img{display:block;width:100%;height:auto}
+.copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding:30px 32px 30px clamp(30px,5vw,62px)}
+.kind{margin:0 0 8px;color:#c1c4c9;font-size:14px;letter-spacing:.06em}
+h1{font:650 clamp(32px,4.4vw,47px)/1.2 "Segoe UI",Arial,sans-serif;margin:0 0 28px;letter-spacing:-.04em;display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 16px}
+h1 span{font-size:.55em;font-weight:400;letter-spacing:0;color:#c7cbd1}
+.get{display:inline-flex;gap:13px;align-items:center;justify-content:center;min-height:58px;background:var(--blue);color:white;text-decoration:none;font-size:17px;font-weight:600;padding:12px 27px;border-radius:6px;box-shadow:inset 0 0 0 1px #ffffff26}
+.get:hover{background:#106fcf}
+.get:focus{outline:2px solid #acd2ff;outline-offset:4px}
+.get:active{background:#08539b}
+.get svg{width:22px;flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fileinfo{display:flex;flex-wrap:wrap;gap:4px 13px;font:13px/1.5 "Segoe UI",Arial,sans-serif;margin:12px 0 0;color:#b3b7bf;overflow-wrap:anywhere}
+.fileinfo span+span{color:#a7abb1}
+.bodycols{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:35px 0 30px}
+h2{font-size:19px;letter-spacing:.035em;margin:0 0 14px;font-weight:600}
+ol,ul{list-style:none;margin:0;padding:0}
+li{margin:0 0 12px;position:relative;line-height:1.85;color:#ced0d3}
+li:last-child{margin:0}
+ul li{padding-left:17px}
+ul li:before{content:"";background:#79b6f4;position:absolute;border-radius:50%;left:0;top:.76em;width:5px;height:5px}
+ol{counter-reset:step}
+ol li{counter-increment:step;padding-left:30px}
+ol li:before{content:counter(step);content:counter(step) / "";display:flex;justify-content:center;align-items:center;font:600 13px/1 "Segoe UI",sans-serif;position:absolute;left:0;top:3px;border:1px solid #465b73;width:20px;height:20px;border-radius:50%;color:var(--accent)}
+strong{font-weight:600;color:#efeff0}
+details{border-top:1px solid var(--rule)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;list-style:none;font-size:14px;color:#c3c7cd;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);height:7px;width:7px;margin-right:5px}
+details[open] summary:after{transform:rotate(225deg)}
+details .inner{margin:0 0 23px;color:#bfc3ca;font-size:14px}
+.inner p{margin:0 0 8px}
+code{font-size:13px;overflow-wrap:anywhere;letter-spacing:.02em;color:#c1d9ef}
+footer{border-top:1px solid var(--rule);margin:0 0 30px;padding-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;font:12px/1.7 "Segoe UI",Meiryo,"Noto Sans CJK JP",sans-serif;color:#979ba3}
+@media(max-width:820px){.wrap{width:calc(100% - 48px)}.copy{padding:26px 28px}.bodycols{gap:5%}.get{font-size:16px;min-height:52px}}
+@media(max-width:665px){.wrap{width:calc(100% - 32px)}header .wrap{gap:10px;padding:14px 0;min-height:60px}.brand{font-size:16px;gap:7px}.edition{font-size:13px}.edition span{display:none}.illustration{display:none}.copy{padding:26px 21px;width:100%}.kind{font-size:13px}h1{margin-bottom:22px;font-size:clamp(28px,7vw,36px);column-gap:10px}.get{width:100%;min-height:52px;padding:12px 8px;gap:8px;font-size:15px}.fileinfo{font-size:12px}.bodycols{grid-template-columns:1fr;gap:26px;padding:25px 0}h2{margin-bottom:10px}main{padding-top:22px}.inner{overflow-wrap:anywhere}}
+li{text-wrap:pretty}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="files/icon.ico" width="32" height="32" alt="">9P_Viewer</div>
+    <div class="edition">公開テスト版<span>Windows x64</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="product">
+    <div class="illustration"><img src="files/Inst.bmp" width="191" height="290" alt=""></div>
+    <div class="copy">
+      <p class="kind">漫画制作用マルチページビューア</p>
+      <h1 id="product">9P_Viewer <span>v2.1.08</span></h1>
+      <a class="get" id="get" href="files/9P_Viewer_Setup_v2.1.08_x64.exe" download="9P_Viewer_Setup_v2.1.08_x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Windows 版をダウンロード</a>
+      <p class="fileinfo"><span>9P_Viewer_Setup_v2.1.08_x64.exe</span><span>419 KB</span></p>
+    </div>
+  </section>
+  <div class="bodycols">
+    <section>
+      <h2>今回の変更点</h2>
+      <ul>
+        <li>原稿を開くときに全ページの表示を準備します。離れたページに飛んでも、切り替えた瞬間から細部を確認できます。</li>
+        <li>インストール完了時に、デスクトップにショートカットを作るか選べます。</li>
+      </ul>
+    </section>
+    <section>
+      <h2>インストール方法</h2>
+      <ol>
+        <li>9P_Viewer を閉じ、ダウンロードした <strong>Setup</strong> を開きます。</li>
+        <li>2.1 系からの更新は<strong>同じ場所に上書き</strong>します。アンインストールすると設定が消えます。</li>
+        <li>［完了］を押し、起動後に左上の <strong>v2.1.08</strong> を確認します。</li>
+      </ol>
+    </section>
+  </div>
+  <details>
+    <summary>原稿の開き方</summary>
+    <div class="inner">
+      <p>原稿画像の入ったフォルダをウィンドウにドロップするか、［ファイル］の［フォルダを選択］から開きます。</p>
+      <p>JPEG・PNG・BMP に対応しています。ファイル名に 001 からの 3 桁の連番を付け、画像を偶数枚用意してください。初回の案内にある DEMO 原稿は、今回のテスト版には付属しません。</p>
+    </div>
+  </details>
+  <details>
+    <summary>ファイル情報</summary>
+    <div class="inner">
+      <p>9P_Viewer_Setup_v2.1.08_x64.exe　428,816 バイト</p>
+      <p>SHA-256<br><code>cd0abd0be82f1441b20c1161641103fd2aea7a637c21be7a9fd03ab123205530</code></p>
+    </div>
+  </details>
+  <footer><span>© 2026 Kohakunoyari STUDIO inc.</span><span>9P_Viewer　v2.1.08</span></footer>
+</main>
+</body>
+</html>
