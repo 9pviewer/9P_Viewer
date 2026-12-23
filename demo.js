@@ -1,0 +1,198 @@
+(() => {
+  'use strict';
+  const find = s => document.querySelector(s);
+  const nav = find('#small-nav'), toggle = find('#toggle');
+  function setMenu(open) {
+    nav.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  toggle.addEventListener('click', () => setMenu(nav.hidden));
+  document.addEventListener('click', e => { if (!toggle.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !nav.hidden) { setMenu(false); toggle.focus(); }
+  });
+  function reveal(hash = location.hash) {
+    if (hash === '#file' || hash === '#update') find(hash).open = true;
+  }
+  document.querySelectorAll('header a,.warnings a').forEach(a => a.addEventListener('click', () => reveal(a.hash)));
+  window.addEventListener('hashchange', () => reveal());
+  reveal();
+
+  const n = 50;
+  const pad = i => String(i || n).padStart(3, '0');
+  const createImage = (i, folder) => {
+    const img = new Image();
+    img.alt = folder === 'demo' ? 'DEMO ' + pad(i) + 'ページ' : '';
+    img.src = 'assets/' + folder + '/' + pad(i) + '.webp';
+    img.width = folder === 'demo' ? 820 : 102;
+    img.height = folder === 'demo' ? 1158 : 144;
+    img.draggable = false;
+    return img;
+  };
+
+  // Compare the same centre spread as the display width or page count changes.
+  const desk = find('#desk');
+  const screens = [...document.querySelectorAll('[data-monitors]')];
+  const amounts = [...document.querySelectorAll('[data-sheets]')];
+  const centre = 8;
+  // Clip adjacent parts of the same window inside the three physical frames.
+  const windowSlice = desk.querySelector('.span-window');
+  desk.querySelector('.middle-screen').append(windowSlice);
+  for (const side of ['left', 'right']) {
+    desk.querySelector('.' + side + '-screen').append(windowSlice.cloneNode(true));
+  }
+  const rows = desk.querySelectorAll('.manuscripts');
+  function compare(monitors, amount) {
+    const first = centre - Math.floor((amount - 1) / 2);
+    const last = first + amount - 1;
+    if (amount !== Number(desk.dataset.pages)) {
+      const row = document.createDocumentFragment();
+      for (let p = last; p >= first; p--) {
+        const leaf = document.createElement('div');
+        const filename = document.createElement('span');
+        filename.textContent = '9P_Viewer_DEMO_' + pad(p) + '.jpg';
+        const img = createImage(p, 'demo');
+        img.alt = '';
+        leaf.append(filename, img);
+        row.append(leaf);
+      }
+      rows.forEach(r => r.replaceChildren(row.cloneNode(true)));
+      desk.dataset.pages = amount;
+    }
+    desk.dataset.screens = monitors;
+    desk.setAttribute('aria-label', monitors + '画面に、' + pad(first) + 'から' + pad(last) + 'までの原稿' + amount + '枚を右から左に表示');
+    screens.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.monitors === monitors)));
+    amounts.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.sheets === amount)));
+  }
+  screens.forEach(b => b.addEventListener('click', () => compare(+b.dataset.monitors, +desk.dataset.pages)));
+  amounts.forEach(b => b.addEventListener('click', () => compare(+desk.dataset.screens, +b.dataset.sheets)));
+
+  // Match 9P's right-to-left cover pair, centre spread and end stops.
+  let count = 6, start = 0, focus = 0;
+  const pages = find('#pages'), thumbs = find('#thumbs'), book = find('.book');
+  const next = find('#next'), prev = find('#prev'), reset = find('#reset');
+  const choices = [...document.querySelectorAll('#preview button[data-count]')];
+  const clamp = k => Math.max(0, Math.min(n - count, k));
+  const offset = () => Math.floor((count - 1) / 2);
+  const thumb = [];
+  const strip = find('#strip');
+  function hideStrip() { strip.hidden = true; }
+  function showStrip() { strip.hidden = false; }
+  function lowerEdge(e) {
+    const bounds = book.getBoundingClientRect();
+    const threshold = Math.max(bounds.height / 5, strip.hidden ? 0 : strip.offsetHeight);
+    return e.clientY >= bounds.bottom - threshold && e.clientY <= bounds.bottom;
+  }
+  function checkHover(e) {
+    if (e.pointerType === 'touch') return;
+    if (!lowerEdge(e)) return hideStrip();
+    if (!e.buttons && strip.hidden) showStrip();
+  }
+  book.addEventListener('pointerenter', checkHover);
+  book.addEventListener('pointermove', checkHover);
+  book.addEventListener('pointerleave', e => {
+    if (e.pointerType !== 'touch') hideStrip();
+  });
+  window.addEventListener('blur',hideStrip);
+  document.addEventListener('pointerdown', e => {
+    if (!book.contains(e.target)) hideStrip();
+  });
+  book.addEventListener('focusout', e => {
+    if (!book.contains(e.relatedTarget)) hideStrip();
+  });
+  book.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !strip.hidden) {
+      book.focus({preventScroll:true});
+      hideStrip();
+    }
+  });
+  function scrollThumbs(direction) {
+    thumbs.scrollBy({left:direction * thumbs.clientWidth * .9,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
+  find('#older').addEventListener('click', () => scrollThumbs(-1));
+  find('#newer').addEventListener('click', () => scrollThumbs(1));
+
+  function select(i) {
+    focus = i & ~1;
+    start = clamp(focus - offset());
+    draw();
+  }
+  function advance(direction, end = false) {
+    const step = start % 2 === offset() % 2 ? 2 : 1;
+    const at = clamp(start + direction * (end ? n : step));
+    if (at === start) return;
+    start = at;
+    focus = Math.max((start + 1) & ~1, Math.min((start + count - 2) & ~1, (start + offset() + 1) & ~1));
+    draw();
+  }
+  for (let i = 0; i < n; ++i) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', pad(i) + 'ページを表示');
+    button.append(createImage(i,'thumb'));
+    button.addEventListener('click', () => select(i));
+    thumbs.append(button);
+    thumb.push(button);
+  }
+  function label() {
+    for (const e of pages.children) {
+      const num = e.dataset.num, w = e.clientWidth;
+      e.firstChild.textContent = w < 80 ? num : w < 148 ? '…_' + num + '.jpg' : w < 183 ? '…DEMO_' + num + '.jpg' : '9P_Viewer_DEMO_' + num + '.jpg';
+    }
+  }
+  function draw() {
+    book.dataset.count = count;
+    choices.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.count === count)));
+    const frag = document.createDocumentFragment();
+    for (let i = start + count - 1; i >= start; i--) {
+      const leaf = document.createElement('div');
+      leaf.className = i % 2 ? 'leaf spread' : 'leaf';
+      leaf.dataset.num = pad(i);
+      const filename = document.createElement('span');
+      filename.setAttribute('aria-hidden', 'true');
+      filename.title = '9P_Viewer_DEMO_' + pad(i) + '.jpg';
+      leaf.append(filename, createImage(i, 'demo'));
+      frag.append(leaf);
+    }
+    pages.replaceChildren(frag);
+    label();
+    next.disabled = start === n - count;
+    prev.disabled = reset.disabled = start === 0;
+    thumb.forEach((b,i) => { b.tabIndex = i === focus ? 0 : -1; });
+    find('#status').textContent = (start === 0 ? '050・001' : pad(start)) + '〜' + pad(start + count - 1) + ' ／ 全50枚';
+  }
+  choices.forEach(b => b.addEventListener('click', () => {
+    hideStrip();
+    count = +b.dataset.count;
+    select(focus);
+  }));
+  next.addEventListener('click', () => advance(1));
+  prev.addEventListener('click', () => advance(-1));
+  reset.addEventListener('click', () => select(0));
+  find('#preview').addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || !['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+    e.preventDefault();
+    const forward = e.key === 'ArrowLeft' || e.key === 'End';
+    const onStrip = thumbs.contains(e.target);
+    advance(forward ? 1 : -1, e.shiftKey || ['Home','End'].includes(e.key));
+    if (onStrip) thumb[focus].focus({preventScroll:true});
+  });
+  let touch;
+  pages.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    hideStrip();
+    touch = [e.clientX, e.clientY];
+    pages.setPointerCapture(e.pointerId);
+    book.focus({preventScroll:true});
+  });
+  pages.addEventListener('pointerup', e => {
+    if (!touch) return;
+    const dx = e.clientX - touch[0], dy = e.clientY - touch[1];
+    if (Math.abs(dx) > Math.max(32, Math.abs(dy) * 1.25)) advance(Math.sign(dx));
+    else if (e.pointerType === 'touch' && lowerEdge(e) && Math.hypot(dx,dy) < 10) showStrip();
+    touch = null;
+  });
+  pages.addEventListener('pointercancel', () => {touch = null;});
+  new ResizeObserver(label).observe(pages);
+  draw();
+})();
