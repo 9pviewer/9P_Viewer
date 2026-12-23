@@ -10,7 +10,7 @@
 <title>9P_Viewer v2.1.24｜Windows 版ダウンロード（テスト版）</title>
 <link rel="icon" href="assets/9p.png">
 
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=17">
 <script src="demo.js?v=11" defer></script>
 </head>
 <body id="top">
@@ -26,6 +26,12 @@
   </header>
 <main id="main">
   <section class="hero" aria-labelledby="product">
+    <picture class="hero-art" aria-hidden="true">
+      <source type="image/avif" media="(max-width:480px)" srcset="assets/hero-phone.avif">
+      <source type="image/avif" media="(max-width:996px)" srcset="assets/hero-narrow.avif 1288w, assets/hero-narrow-hd.avif 1608w" sizes="(max-width:780px) 1024px, 1288px">
+      <source type="image/avif" srcset="assets/hero-640.avif 1566w, assets/hero-760.avif 1859w, assets/hero-950.avif 2324w" sizes="clamp(1444px, 185.92svh, 1859px)">
+      <img src="assets/hero-manga.webp" width="1859" height="760" alt="">
+    </picture>
     <div class="wrap hero-row">
       <div class="intro">
         <p class="kind">漫画制作用マルチページビューア</p>

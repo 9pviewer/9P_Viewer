@@ -50,8 +50,22 @@ nav a:hover,footer a:hover{color:var(--link)}
 .header-row nav{margin-left:auto;gap:clamp(18px,2.35vw,34px);font-size:.93rem}
 .back-dl{font-size:.9rem;font-weight:700;white-space:nowrap;min-height:36px;padding:0 17px;border-radius:6px}
 .hero{
+  position:relative;isolation:isolate;
   background:radial-gradient(ellipse 68% 92% at 94% -10%,var(--navy),transparent),var(--bg);
   border-bottom:1px solid var(--line)}
+/* The perspective is baked into each size. Narrow crops share the same right edge. */
+.hero-art{
+  position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;container-type:size;
+  mask-image:radial-gradient(ellipse 22% 76% at 102% -4%,#0009,transparent),
+    linear-gradient(90deg,transparent 5%,rgb(0 0 0 / .12) 23%,rgb(0 0 0 / .22) 40% 53%,rgb(0 0 0 / .49) 73%,rgb(0 0 0 / .51))}
+.hero-art img{
+  position:absolute;right:0;top:0;max-width:none;width:auto;height:min(100cqh,135cqw)}
+@container (aspect-ratio > 2.44){
+  .hero-art img{mask-image:linear-gradient(to right,transparent,#000 19%)}
+}
+@media(max-width:780px){
+  .hero-art{mask-image:linear-gradient(64deg,transparent 5%,#0002 39%,#0005 70%,#000a 100%)}
+}
 .hero-row{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:clamp(590px,76svh,760px);padding:clamp(74px,10svh,112px) 0}
 .kind{font-weight:650;letter-spacing:.105em;font-size:1.12rem;line-height:1.6;color:var(--link)}
 .intro{width:min(33.2rem,46.4vw)}
