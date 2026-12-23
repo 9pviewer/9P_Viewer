@@ -10,8 +10,8 @@
 <title>9P_Viewer v2.1.22｜Windows 版ダウンロード（テスト版）</title>
 <link rel="icon" href="assets/9p.png">
 
-<link rel="stylesheet" href="style.css">
-<script src="demo.js" defer></script>
+<link rel="stylesheet" href="style.css?v=11">
+<script src="demo.js?v=11" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">本文へ</a>
@@ -206,9 +206,9 @@
       </div>
       <section class="warnings" id="warnings" aria-labelledby="warning-title">
         <h3 id="warning-title">警告が表示されたら</h3>
-        <a class="warning-shot" href="assets/windows-smartscreen.webp" target="_blank" rel="noopener" aria-label="Windows の警告画面を原寸で開く（新しいタブ）">
-          <img src="assets/windows-smartscreen.webp" alt="Windows によって PC が保護されました。左側に［詳細情報］がある青い SmartScreen 画面" width="759" height="699" loading="lazy">
-        </a>
+        <button class="warning-shot" type="button" aria-label="Windows の警告画面を拡大" aria-haspopup="dialog" aria-controls="warning-lightbox">
+          <span class="warning-window" aria-hidden="true"></span>
+        </button>
         <dl>
           <dt>ダウンロード時</dt>
           <dd class="flow"><span>ブラウザーによっては、</span><span><span>ダウンロード実績が少ない</span><span>ファイルとして</span><span>警告が出ることがあります。</span></span></dd>
@@ -238,5 +238,9 @@
 <footer>
   <div class="wrap"><span>© 2026 Kohakunoyari STUDIO inc.</span><a href="#top">ページ上部へ</a></div>
 </footer>
+<dialog id="warning-lightbox" aria-label="Windows の警告画面">
+  <div class="warning-window" role="img" aria-label="Windows によって PC が保護されました。左側に［詳細情報］がある青い SmartScreen 画面"></div>
+  <button type="button" autofocus><span aria-hidden="true">×</span> 閉じる</button>
+</dialog>
 </body>
 </html>

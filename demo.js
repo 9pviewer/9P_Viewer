@@ -18,6 +18,19 @@
   window.addEventListener('hashchange', () => reveal());
   reveal();
 
+  const warningShot = find('.warning-shot'), warningLightbox = find('#warning-lightbox');
+  let warningScrollY;
+  warningShot.addEventListener('click', () => {
+    warningScrollY = window.scrollY;
+    warningLightbox.showModal();
+  });
+  // Click the image, close button or backdrop. Escape is handled by the native dialog.
+  warningLightbox.addEventListener('click', () => warningLightbox.close());
+  warningLightbox.addEventListener('close', () => {
+    warningShot.focus({preventScroll: true});
+    window.scrollTo({top: warningScrollY, behavior: 'instant'});
+  });
+
   const n = 50;
   const pad = i => String(i || n).padStart(3, '0');
   const createImage = (i, folder) => {
