@@ -10,7 +10,7 @@
 <title>9P_Viewer v2.1.22｜Windows 版ダウンロード（テスト版）</title>
 <link rel="icon" href="assets/9p.png">
 
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <script src="demo.js?v=11" defer></script>
 </head>
 <body id="top">
@@ -96,7 +96,8 @@
       </figure>
     </div>
   </section>
-  <section class="wrap preview" id="preview" aria-labelledby="preview-title">
+  <section class="wrap preview" aria-labelledby="preview-title">
+    <div id="preview">
     <div class="preview-head">
       <div>
         <h2 id="preview-title">原稿の表示例</h2>
@@ -133,6 +134,31 @@
     <p id="how" class="flow"><span><span>表示例をクリックすると、</span><span>左右キーでページをめくれます。</span></span> <span><span><span>表示例の下部に</span><span>マウスを合わせると、</span></span><span>サムネイルからページを選べます。</span></span></p>
     <p class="flow sample-note" id="preview-note">※ <span>この表示例は簡易版のため、</span><span><span>実際のアプリとは</span><span>操作方法や動作が一部異なります。</span></span></p>
     <noscript>表示枚数の切り替えやページ送りには、このページでJavaScriptを有効にしてください。</noscript>
+    </div>
+    <section class="performance" id="performance" aria-labelledby="performance-title">
+      <div class="performance-copy">
+        <h3 id="performance-title">動作時の負荷</h3>
+        <p class="flow"><span>ページ送り中も</span><span><strong>平均CPU使用率は1%未満</strong>でした。</span></p>
+        <p class="flow"><span>Windows PC 4台で、</span><span>DEMO原稿50枚を9枚ずつ表示し、</span><span>1秒に約5回ページを送りました。</span></p>
+      </div>
+      <div class="performance-results">
+        <table aria-labelledby="performance-title" aria-describedby="performance-note">
+          <thead>
+            <tr><th scope="col">項目</th><th scope="col">待機中</th><th scope="col">ページ送り中</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">CPU使用率</th><td>0.04%未満</td><td>1%未満</td></tr>
+            <tr><th scope="row">GPU使用率</th><td>0.001%未満</td><td>2%未満</td></tr>
+            <tr><th scope="row">メモリ使用量</th><td>約2.4～2.6 GB</td><td>約2.4～2.6 GB</td></tr>
+          </tbody>
+        </table>
+        <p class="flow" id="performance-note"><span>※ v2.1.24 ベースの計測版を使用。</span><span>数値は各PCの平均値です。</span></p>
+      </div>
+      <a class="performance-pdf" href="files/9P_Viewer_Performance_2.1.24.pdf" download>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></svg>
+        <span>詳しい測定結果・動作環境（PDF）</span>
+      </a>
+    </section>
   </section>
   <section id="guide" aria-labelledby="guide-title">
     <div class="wrap guide-body">
