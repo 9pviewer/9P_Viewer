@@ -33,13 +33,15 @@
 
   const n = 50;
   const pad = i => String(i || n).padStart(3, '0');
-  const createImage = (i, folder) => {
+  const createImage = (i, folder, ahead = false) => {
     const img = new Image();
-    img.alt = folder === 'demo' ? 'DEMO ' + pad(i) + 'ページ' : '';
-    img.src = 'assets/' + folder + '/' + pad(i) + '.webp';
-    img.width = folder === 'demo' ? 820 : 102;
-    img.height = folder === 'demo' ? 1158 : 144;
+    const demo = folder === 'demo';
+    img.alt = demo ? 'DEMO ' + pad(i) + 'ページ' : '';
+    img.width = demo ? 566 : 102;
+    img.height = demo ? 800 : 144;
     img.draggable = false;
+    if (ahead) img.fetchPriority = 'low';
+    img.src = 'assets/' + folder + '/' + pad(i) + '.webp' + (demo ? '?v=25' : '');
     return img;
   };
 
@@ -148,30 +150,81 @@
     thumb.push(button);
   }
   function label() {
-    for (const e of pages.children) {
-      const num = e.dataset.num, w = e.clientWidth;
-      e.firstChild.textContent = w < 80 ? num : w < 148 ? '…_' + num + '.jpg' : w < 183 ? '…DEMO_' + num + '.jpg' : '9P_Viewer_DEMO_' + num + '.jpg';
+    const widths = Array.from(pages.children, e => e.clientWidth);
+    widths.forEach((w, i) => {
+      const e = pages.children[i], num = e.dataset.num;
+      const text = w < 80 ? num : w < 148 ? '…_' + num + '.jpg' : w < 183 ? '…DEMO_' + num + '.jpg' : '9P_Viewer_DEMO_' + num + '.jpg';
+      if (e.firstChild.textContent !== text) e.firstChild.textContent = text;
+    });
+  }
+
+  // Retain the actual image elements so turning a spread reuses decoded pages.
+  // Index 0 is the back cover (050), followed by 001 through 049.
+  const nearby = new Map();
+  const preparing = new WeakMap();
+  const lookahead = 6;
+  let turn = 0;
+  function getPage(i, ahead = false) {
+    let leaf = nearby.get(i);
+    if (leaf) {
+      if (!ahead && leaf.lastChild.fetchPriority === 'low') leaf.lastChild.fetchPriority = 'high';
+      return leaf;
+    }
+    leaf = document.createElement('div');
+    leaf.className = i % 2 ? 'leaf spread' : 'leaf';
+    leaf.dataset.num = pad(i);
+    const filename = document.createElement('span');
+    filename.setAttribute('aria-hidden', 'true');
+    filename.title = '9P_Viewer_DEMO_' + pad(i) + '.jpg';
+    const image = createImage(i, 'demo', ahead);
+    leaf.append(filename, image);
+    nearby.set(i, leaf);
+    image.addEventListener('error', () => {
+      if (nearby.get(i) === leaf) nearby.delete(i);
+    }, {once:true});
+    if (image.decode) {
+      // A failed request must not block the rest of the spread.
+      const ready = image.decode().catch(() => {}).then(() => preparing.delete(leaf));
+      preparing.set(leaf, ready);
+    }
+    return leaf;
+  }
+
+  function warmNeighbours() {
+    const end = start + count;
+    for (const i of nearby.keys()) {
+      if (i < start - lookahead || i >= end + lookahead) nearby.delete(i);
+    }
+    for (let d = 0; d < lookahead; d++) {
+      if (end + d < n) getPage(end + d, true);
+      if (start > d) getPage(start - 1 - d, true);
     }
   }
-  function draw() {
-    book.dataset.count = count;
+  async function draw() {
+    const id = ++turn;
     choices.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.count === count)));
-    const frag = document.createDocumentFragment();
-    for (let i = start + count - 1; i >= start; i--) {
-      const leaf = document.createElement('div');
-      leaf.className = i % 2 ? 'leaf spread' : 'leaf';
-      leaf.dataset.num = pad(i);
-      const filename = document.createElement('span');
-      filename.setAttribute('aria-hidden', 'true');
-      filename.title = '9P_Viewer_DEMO_' + pad(i) + '.jpg';
-      leaf.append(filename, createImage(i, 'demo'));
-      frag.append(leaf);
-    }
-    pages.replaceChildren(frag);
-    label();
+    const visible = Array.from({length:count}, (_, j) => getPage(start + count - 1 - j));
     next.disabled = start === n - count;
     prev.disabled = reset.disabled = start === 0;
     thumb.forEach((b,i) => { b.tabIndex = i === focus ? 0 : -1; });
+    warmNeighbours();
+
+    // Keep the previous spread intact on a cold jump or a burst of key presses.
+    // A completed older request must never move the reader back.
+    const pending = visible.map(leaf => preparing.get(leaf)).filter(Boolean);
+    if (id > 1 && pending.length) {
+      await Promise.all(pending);
+      if (turn !== id) return;
+    }
+    book.dataset.count = count;
+    for (const leaf of Array.from(pages.children)) {
+      if (!visible.includes(leaf)) leaf.remove();
+    }
+    visible.forEach((leaf, j) => {
+      const current = pages.children[j];
+      if (current !== leaf) pages.insertBefore(leaf, current || null);
+    });
+    label();
     find('#status').textContent = (start === 0 ? '050・001' : pad(start)) + '〜' + pad(start + count - 1) + ' ／ 全50枚';
   }
   choices.forEach(b => b.addEventListener('click', () => {

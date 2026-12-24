@@ -132,7 +132,7 @@ nav a:hover,footer a:hover{color:var(--link)}
 .middle-screen .span-area{left:calc(50% - 50% * var(--windows))}
 .right-screen .span-area{left:calc(100% - 100% * var(--windows))}
 /* Subtract the app menu and filename rows from the screen height. */
-.panorama{width:100%;max-width:calc((18.01cqw - .77cqw - .76cqw) * 820 / 1158 * var(--sheets));background:#040404;overflow:hidden}
+.panorama{width:100%;max-width:calc((18.01cqw - .77cqw - .76cqw) * 566 / 800 * var(--sheets));background:#040404;overflow:hidden}
 .mini-bar{height:.77cqw;color:#bdbdbd;display:flex;align-items:center;justify-content:space-between;white-space:nowrap;background:#181818;padding:0 .38cqw;font:normal .39cqw/1.2 var(--face)}
 .mini-bar .sys{gap:2.3em}
 .manuscripts{display:flex;gap:.025cqw;align-items:end}
