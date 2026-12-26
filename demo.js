@@ -41,7 +41,7 @@
     img.height = demo ? 800 : 144;
     img.draggable = false;
     if (ahead) img.fetchPriority = 'low';
-    img.src = 'assets/' + folder + '/' + pad(i) + '.webp' + (demo ? '?v=25' : '');
+    img.src = 'assets/' + folder + '/' + pad(i) + '.webp' + (i === 15 ? '?v=26' : demo ? '?v=25' : '');
     return img;
   };
 
