@@ -10,7 +10,7 @@
 <title>9P_Viewer v2.1.29｜Windows 版ダウンロード（テスト版）</title>
 <link rel="icon" href="assets/9p.png">
 
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 <script src="demo.js?v=27" defer></script>
 </head>
 <body id="top">
@@ -245,9 +245,12 @@
           <dt>ダウンロード時</dt>
           <dd class="flow"><span>ブラウザーによっては、</span><span><span>ダウンロード実績が少ない</span><span>ファイルとして</span><span>警告が出ることがあります。</span></span></dd>
           <dt>インストール時</dt>
-          <dd class="flow"><span><span><span>「Windows によって</span> <span>PC が保護されました」</span></span><span>と表示されたら、</span></span><span><span>［詳細情報］でアプリ名と</span><span>発行元をご確認ください。</span></span><span><span>公開テスト版のインストーラーは</span><span>電子署名がないため、</span></span><span><span>発行元が「不明」と</span><span>表示されることがあります。</span></span></dd>
+          <dd class="flow install-warning">
+            <div><span>「Windows によって</span> <span>PC が保護されました」</span><span>と表示されたら、</span><span>画面左側の［詳細情報］を</span><span>クリックしてください。</span><span>［実行］ボタンが表示されます。</span></div>
+            <div><span>電子署名には</span><span>Microsoft等へのお布施が</span><span>必要なため、</span><span>9P_Viewerでは</span><span>電子署名を行っておりません。</span><br><span>そのため、発行元が「不明」と</span><span>表示されることがあります。</span></div>
+          </dd>
         </dl>
-        <p class="flow"><span><span><span>配布元（GitHub の</span> <span>9pviewer/9P_Viewer）と</span></span><span><a href="#file">ファイル情報</a>をご確認ください。</span></span><span>ウイルスが検出された場合や、</span><span><span>判断に迷う場合は</span><span>実行しないでください。</span></span></p>
+        <p class="flow"><span><span><span>配布元（GitHub の</span> <span>9pviewer/9P_Viewer）と</span></span><span><a href="#file">ファイル情報</a>、アプリ名を確認し、</span></span><span>信頼できる場合のみ</span><span>［実行］を選んでください。</span><br><span>ウイルスが検出された場合や、</span><span><span>判断に迷う場合は</span><span>実行しないでください。</span></span></p>
       </section>
       <details id="update">
         <summary>今回の変更点 <span>v2.1.29</span></summary><div class="inner"><ul>
@@ -270,7 +273,7 @@
   <div class="wrap"><span>© 2026 Kohakunoyari STUDIO inc.</span><a href="#top">ページ上部へ</a></div>
 </footer>
 <dialog id="warning-lightbox" aria-label="Windows の警告画面">
-  <div class="warning-window" role="img" aria-label="Windows によって PC が保護されました。左側に［詳細情報］がある青い SmartScreen 画面"></div>
+  <div class="warning-window" role="img" aria-label="Windows によって PC が保護されました。画面左側の［詳細情報］を黄色い枠で示した SmartScreen 画面"></div>
   <button type="button" autofocus><span aria-hidden="true">×</span> 閉じる</button>
 </dialog>
 </body>

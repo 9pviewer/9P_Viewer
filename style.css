@@ -374,6 +374,12 @@ kbd{font:inherit;font-size:.88rem;border:1px solid var(--key-edge);border-bottom
   content:"";position:absolute;left:calc(-100% * 44 / 665);top:calc(-100% * 31 / 622);
   width:calc(100% * 759 / 665);height:calc(100% * 699 / 622);
   background:url("assets/windows-smartscreen.webp") center / 100% 100% no-repeat}
+/* Highlight 詳細情報 relative to the cropped 665 × 622 window. */
+.warning-window::after{
+  content:"";position:absolute;pointer-events:none;box-sizing:border-box;
+  left:2.1%;top:38.1%;width:15.55%;height:6.45%;border:2px solid #ffea00}
+#warning-lightbox .warning-window::after{border-width:clamp(2px,.5vw,3px)}
+.install-warning>div+div{margin-top:.65em}
 html:has(#warning-lightbox[open]){overflow:hidden;scrollbar-gutter:stable}
 #warning-lightbox{
   margin:auto;padding:0;border:0;background:transparent;color:var(--light);
