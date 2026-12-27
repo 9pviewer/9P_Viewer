@@ -10,7 +10,7 @@
 <title>9P_Viewer v2.1.29｜Windows 版ダウンロード（テスト版）</title>
 <link rel="icon" href="assets/9p.png">
 
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=27">
 <script src="demo.js?v=27" defer></script>
 </head>
 <body id="top">
@@ -239,7 +239,12 @@
       <section class="warnings" id="warnings" aria-labelledby="warning-title">
         <h3 id="warning-title">警告が表示されたら</h3>
         <button class="warning-shot" type="button" aria-label="Windows の警告画面を拡大" aria-haspopup="dialog" aria-controls="warning-lightbox">
-          <span class="warning-window" aria-hidden="true"></span>
+          <span class="warning-window" aria-hidden="true">
+            <svg class="detail-callout" viewBox="0 0 665 622" aria-hidden="true" focusable="false">
+              <rect x="9" y="235" width="115" height="45" fill="none" stroke="currentColor" stroke-width="5"/>
+              <path d="M140 261L162 255L158 263L175 272L168 284L151 275L147 282Z" fill="currentColor"/>
+            </svg>
+          </span>
         </button>
         <dl>
           <dt>ダウンロード時</dt>
@@ -273,7 +278,12 @@
   <div class="wrap"><span>© 2026 Kohakunoyari STUDIO inc.</span><a href="#top">ページ上部へ</a></div>
 </footer>
 <dialog id="warning-lightbox" aria-label="Windows の警告画面">
-  <div class="warning-window" role="img" aria-label="Windows によって PC が保護されました。画面左側の［詳細情報］を黄色い枠で示した SmartScreen 画面"></div>
+  <div class="warning-window" role="img" aria-label="Windows によって PC が保護されました。画面左側の［詳細情報］を水色に光る枠と矢印で示した SmartScreen 画面">
+    <svg class="detail-callout" viewBox="0 0 665 622" aria-hidden="true" focusable="false">
+      <rect x="9" y="235" width="115" height="45" fill="none" stroke="currentColor" stroke-width="5"/>
+      <path d="M140 261L162 255L158 263L175 272L168 284L151 275L147 282Z" fill="currentColor"/>
+    </svg>
+  </div>
   <button type="button" autofocus><span aria-hidden="true">×</span> 閉じる</button>
 </dialog>
 </body>
