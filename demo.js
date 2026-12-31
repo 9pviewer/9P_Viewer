@@ -56,31 +56,70 @@
   for (const side of ['left', 'right']) {
     desk.querySelector('.' + side + '-screen').append(windowSlice.cloneNode(true));
   }
-  const rows = desk.querySelectorAll('.manuscripts');
-  function compare(monitors, amount) {
-    const first = centre - Math.floor((amount - 1) / 2);
-    const last = first + amount - 1;
-    if (amount !== Number(desk.dataset.pages)) {
-      const row = document.createDocumentFragment();
-      for (let p = last; p >= first; p--) {
-        const leaf = document.createElement('div');
-        const filename = document.createElement('span');
-        filename.textContent = '9P_Viewer_DEMO_' + pad(p) + '.jpg';
-        const img = createImage(p, 'demo');
-        img.alt = '';
-        leaf.append(filename, img);
-        row.append(leaf);
-      }
-      rows.forEach(r => r.replaceChildren(row.cloneNode(true)));
-      desk.dataset.pages = amount;
-    }
-    desk.dataset.screens = monitors;
-    desk.setAttribute('aria-label', monitors + '画面に、' + pad(first) + 'から' + pad(last) + 'までの原稿' + amount + '枚を右から左に表示');
-    screens.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.monitors === monitors)));
-    amounts.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.sheets === amount)));
+  const rows = [...desk.querySelectorAll('.manuscripts')];
+  const firstSheet = amount => centre - Math.floor((amount - 1) / 2);
+  const sheets = new Map();
+  function imageReady(img) {
+    if (img.decode) return img.decode();
+    if (img.complete) return img.naturalWidth ? Promise.resolve() : Promise.reject();
+    return new Promise((resolve, reject) => {
+      img.addEventListener('load', resolve, {once:true});
+      img.addEventListener('error', reject, {once:true});
+    });
   }
-  screens.forEach(b => b.addEventListener('click', () => compare(+b.dataset.monitors, +desk.dataset.pages)));
-  amounts.forEach(b => b.addEventListener('click', () => compare(+desk.dataset.screens, +b.dataset.sheets)));
+
+  // Keep the three slices of each sheet. Reuse the nine sheets already in the HTML.
+  function getSheet(p, initialIndex) {
+    if (sheets.has(p)) return sheets.get(p);
+    const leaves = rows.map(row => {
+      if (initialIndex !== undefined) return row.children[initialIndex];
+      const leaf = document.createElement('div');
+      const filename = document.createElement('span');
+      filename.textContent = '9P_Viewer_DEMO_' + pad(p) + '.jpg';
+      const img = createImage(p, 'demo', true);
+      img.alt = '';
+      leaf.append(filename, img);
+      return leaf;
+    });
+    const ready = Promise.all(leaves.map(leaf => imageReady(leaf.lastElementChild)))
+      .then(() => true, () => {
+        sheets.delete(p); // Retry on the next selection, keeping the previous view intact.
+        return false;
+      });
+    const sheet = {leaves, ready};
+    sheets.set(p, sheet);
+    return sheet;
+  }
+  const initial = +desk.dataset.pages;
+  const maximum = Math.max(...amounts.map(b => +b.dataset.sheets));
+  for (let i = 0; i < initial; i++) getSheet(firstSheet(initial) + initial - 1 - i, i);
+  for (let i = 0; i < maximum; i++) getSheet(firstSheet(maximum) + i);
+
+  function describeDesk() {
+    const amount = +desk.dataset.pages, monitors = +desk.dataset.screens;
+    const first = firstSheet(amount), last = first + amount - 1;
+    desk.setAttribute('aria-label', monitors + '画面に、' + pad(first) + 'から' + pad(last) + 'までの原稿' + amount + '枚を右から左に表示');
+  }
+  screens.forEach(b => b.addEventListener('click', () => {
+    desk.dataset.screens = b.dataset.monitors;
+    screens.forEach(option => option.setAttribute('aria-pressed', String(option === b)));
+    describeDesk();
+  }));
+  let selection = 0;
+  amounts.forEach(b => b.addEventListener('click', async () => {
+    const id = ++selection;
+    const amount = +b.dataset.sheets;
+    if (amount === +desk.dataset.pages) return;
+    const last = firstSheet(amount) + amount - 1;
+    const visible = Array.from({length:amount}, (_, i) => getSheet(last - i));
+    // Switch all screens together, and ignore stale completions after rapid clicks.
+    const ready = await Promise.all(visible.map(sheet => sheet.ready));
+    if (selection !== id || !ready.every(Boolean)) return;
+    rows.forEach((row, i) => row.replaceChildren(...visible.map(sheet => sheet.leaves[i])));
+    desk.dataset.pages = amount;
+    amounts.forEach(option => option.setAttribute('aria-pressed', String(option === b)));
+    describeDesk();
+  }));
 
   // Match 9P's right-to-left cover pair, centre spread and end stops.
   let count = 6, start = 0, focus = 0;
