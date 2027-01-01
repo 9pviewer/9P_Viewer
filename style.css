@@ -114,6 +114,9 @@ nav a:hover,footer a:hover{color:var(--link)}
   container-type:inline-size;position:relative;isolation:isolate;aspect-ratio:100/24;
   width:100%;user-select:none
 }
+.desk[data-pages="2"]{--sheets:2}
+.desk[data-pages="8"]{--sheets:8}
+.desk[data-pages="10"]{--sheets:10}
 .desk[data-pages="3"]{--sheets:3}
 .desk[data-pages="4"]{--sheets:4}
 .desk[data-pages="6"]{--sheets:6}
@@ -138,8 +141,8 @@ nav a:hover,footer a:hover{color:var(--link)}
 .manuscripts{display:flex;gap:.025cqw;align-items:end}
 .manuscripts>div{flex:1;min-width:0}
 /* Adjacent odd/even page pairs share a narrow spine. */
-.desk:is([data-pages="3"],[data-pages="6"]) .manuscripts>div:nth-child(even):not(:last-child),
-.desk:is([data-pages="4"],[data-pages="9"],[data-pages="12"]) .manuscripts>div:nth-child(odd):not(:last-child){margin-right:.084cqw}
+.desk:is([data-pages="2"],[data-pages="10"],[data-pages="3"],[data-pages="6"]) .manuscripts>div:nth-child(even):not(:last-child),
+.desk:is([data-pages="8"],[data-pages="4"],[data-pages="9"],[data-pages="12"]) .manuscripts>div:nth-child(odd):not(:last-child){margin-right:.084cqw}
 .desk[data-pages="9"][data-screens="3"] .manuscripts>div:nth-child(6){margin-right:.042cqw}
 .manuscripts img{display:block;width:100%;height:auto}
 .manuscripts span{height:.76cqw;font:normal .39cqw/.76cqw Arial,sans-serif;display:block;white-space:nowrap;color:#e3e3e3;overflow:hidden;text-overflow:ellipsis;padding-left:4%}
@@ -245,6 +248,9 @@ nav a:hover,footer a:hover{color:var(--link)}
 @container (max-width:600px){.chrome .app-menus{display:none}.chrome{padding:0 12px}.sys{gap:2em}}
 /* The strip floats over the bottom of the manuscript. */
 .book{position:relative;--visible:6}
+.book[data-count="2"]{--visible:2}
+.book[data-count="8"]{--visible:8}
+.book[data-count="10"]{--visible:10}
 .book[data-count="3"]{--visible:3}
 .book[data-count="4"]{--visible:4}
 .book[data-count="9"]{--visible:9}
@@ -501,4 +507,34 @@ footer .wrap{padding-block:25px;font-size:.875rem;color:var(--muted)}
   .get-block .main-dl,.download-links .main-dl{grid-template-columns:1.2rem auto;justify-content:center;gap:0 .6rem;padding:.5rem}
   .main-dl small{grid-column:2}
   .main-dl .windows{grid-row:1 / 3}
+}
+
+/* Keep the eight page counts in reading order in both interactive examples. */
+.compare-options,.preview-head .chooser{width:min(100%,28rem)}
+.preview-head .chooser,.compare-options .chooser{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));max-width:none}
+.chooser button{width:auto;min-width:0;white-space:nowrap}
+.display-guide{border-top:1px solid var(--line);margin-top:48px;padding-top:38px}
+.display-guide h3{font-size:clamp(1.23rem,2.2vw,1.65rem);line-height:1.5}
+.display-guide p{margin-top:12px;line-height:1.85}
+.display-guide .sample-note{color:var(--muted);font-size:.94rem}
+.estimates{display:grid;grid-template-columns:repeat(5,1fr);margin-top:10px;border:1px solid var(--line);border-radius:10px}
+.estimates div{padding:14px 10px;text-align:center}
+.estimates div+div{border-left:1px solid var(--line)}
+.estimates dt{font-weight:600}
+.estimates dt span{font-size:.83em}
+.estimates dd{margin:4px 0 0;color:var(--link);font-variant-numeric:tabular-nums}
+@media(max-width:996px){
+ .compare-options{width:100%}
+ .compare-options .chooser{width:min(100%,26rem)}
+}
+@media(max-width:780px){
+ .compare-options .chooser,.compare-options .screen-options,.preview-head .chooser{width:min(100%,28rem)}
+ .display-guide{margin-top:32px;padding-top:28px}
+ .estimates{display:block}
+ .estimates div{display:flex;justify-content:space-between;padding:8px 16px}
+ .estimates div+div{border-left:0;border-top:1px solid var(--line)}
+ .estimates dd{margin:0}
+}
+@media(max-width:495px){
+ .preview-head .chooser,.compare-options .chooser{grid-template-columns:repeat(4,minmax(0,1fr))}
 }

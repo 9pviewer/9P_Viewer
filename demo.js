@@ -41,7 +41,7 @@
     img.height = demo ? 800 : 144;
     img.draggable = false;
     if (ahead) img.fetchPriority = 'low';
-    img.src = 'assets/' + folder + '/' + pad(i) + '.webp' + ((i === 14 || i === 15) ? '?v=27' : demo ? '?v=25' : '');
+    img.src = 'assets/' + folder + '/' + pad(i) + '.webp?v=46';
     return img;
   };
 
@@ -264,7 +264,7 @@
       if (current !== leaf) pages.insertBefore(leaf, current || null);
     });
     label();
-    find('#status').textContent = (start === 0 ? '050・001' : pad(start)) + '〜' + pad(start + count - 1) + ' ／ 全50枚';
+    find('#status').textContent = (start === 0 && count === 2 ? '050・001' : (start === 0 ? '050・001' : pad(start)) + '〜' + pad(start + count - 1)) + ' ／ 全50枚';
   }
   choices.forEach(b => b.addEventListener('click', () => {
     hideStrip();

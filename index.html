@@ -7,11 +7,11 @@
 <meta name="description" content="漫画の原稿を複数ページ並べて確認できる Windows 用ビューア、9P_Viewer のテスト版です。">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>9P_Viewer v2.1.40｜Windows 版ダウンロード（テスト版）</title>
+<title>9P_Viewer v2.1.46｜Windows 版ダウンロード（テスト版）</title>
 <link rel="icon" href="assets/9p.png">
 
-<link rel="stylesheet" href="style.css?v=40">
-<script src="demo.js?v=38m1" defer></script>
+<link rel="stylesheet" href="style.css?v=46">
+<script src="demo.js?v=46" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">本文へ</a>
@@ -39,12 +39,12 @@
       </div>
       <p class="flow desc"><span>作画中の原稿を横一列に並べて、</span><span>見開きやページの流れを確認できます。</span></p>
       <div class="get-block" role="group" aria-label="Windows 版ダウンロード">
-        <a id="get" class="dl main-dl first-dl" href="https://github.com/9pviewer/9P_Viewer/releases/download/v2.1.40/9P_Viewer_2.1.40.zip"><svg viewBox="0 0 24 24" aria-hidden="true" class="windows"><path fill="currentColor" d="M1 3.8 10.2 2.5v8.8H1zm10.5-1.5L23 .7v10.6H11.5zM1 12.6h9.2v8.9L1 20.2zm10.5 0H23v10.7l-11.5-1.6z"/></svg><span>初めての方</span><small>DEMO同梱・258 MB</small></a>
-          <a class="dl main-dl setup-dl" href="https://raw.githubusercontent.com/9pviewer/9P_Viewer/v2.1.40/9P_Setup_2.1.40.exe" download="9P_Setup_2.1.40.exe"><svg viewBox="0 0 24 24" aria-hidden="true" class="windows"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>更新する方</span><small>Setupのみ・639 KB</small></a>
+        <a id="get" class="dl main-dl first-dl" href="https://github.com/9pviewer/9P_Viewer/releases/download/v2.1.46/9P_Viewer_2.1.46.zip"><svg viewBox="0 0 24 24" aria-hidden="true" class="windows"><path fill="currentColor" d="M1 3.8 10.2 2.5v8.8H1zm10.5-1.5L23 .7v10.6H11.5zM1 12.6h9.2v8.9L1 20.2zm10.5 0H23v10.7l-11.5-1.6z"/></svg><span>初めての方</span><small>DEMO同梱・297 MB</small></a>
+          <a class="dl main-dl setup-dl" href="https://raw.githubusercontent.com/9pviewer/9P_Viewer/v2.1.46/9P_Setup_2.1.46.exe" download="9P_Setup_2.1.46.exe"><svg viewBox="0 0 24 24" aria-hidden="true" class="windows"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>更新する方</span><small>Setupのみ・644 KB</small></a>
         <div class="download-info">
-          <p class="release"><span>公開テスト版 v2.1.40</span><span>Windows x64</span></p>
+          <p class="release"><span>公開テスト版 v2.1.46</span><span>Windows x64</span></p>
           <p class="flow"><span>初回用のZIPには</span><span>DEMO原稿と</span><span>単ページ画像50枚を同梱</span></p>
-          <a class="github-dl" href="https://github.com/9pviewer/9P_Viewer/releases/tag/v2.1.40">GitHubからダウンロード</a>
+          <a class="github-dl" href="https://github.com/9pviewer/9P_Viewer/releases/tag/v2.1.46">GitHubからダウンロード</a>
         </div>
       </div>
     </div>
@@ -64,10 +64,13 @@
             <button type="button" data-monitors="3" aria-pressed="true" aria-controls="desk"><svg viewBox="0 0 53 15" width="53" height="15" stroke="currentColor" stroke-width="1.25" fill="none" aria-hidden="true"><g transform="translate(0 0)"><rect x="1" y="1" width="15" height="10.5" rx="1"/><path d="M8.5 11.5v2.6M5 14h7"/></g><g transform="translate(18 0)"><rect x="1" y="1" width="15" height="10.5" rx="1"/><path d="M8.5 11.5v2.6M5 14h7"/></g><g transform="translate(36 0)"><rect x="1" y="1" width="15" height="10.5" rx="1"/><path d="M8.5 11.5v2.6M5 14h7"/></g></svg>3画面</button>
           </div>
           <div class="chooser" role="group" aria-label="モニター比較の表示枚数">
+            <button type="button" data-sheets="2" aria-pressed="false" aria-controls="desk">2<span>枚</span></button>
             <button type="button" data-sheets="3" aria-pressed="false" aria-controls="desk">3<span>枚</span></button>
             <button type="button" data-sheets="4" aria-pressed="false" aria-controls="desk">4<span>枚</span></button>
             <button type="button" data-sheets="6" aria-pressed="false" aria-controls="desk">6<span>枚</span></button>
+            <button type="button" data-sheets="8" aria-pressed="false" aria-controls="desk">8<span>枚</span></button>
             <button type="button" data-sheets="9" aria-pressed="true" aria-controls="desk">9<span>枚</span></button>
+            <button type="button" data-sheets="10" aria-pressed="false" aria-controls="desk">10<span>枚</span></button>
             <button type="button" data-sheets="12" aria-pressed="false" aria-controls="desk">12<span>枚</span></button>
           </div>
         </div>
@@ -78,20 +81,20 @@
             <div class="span-area">
               <div class="panorama">
                 <div class="mini-bar">
-                  <span>9P_Viewer v2.1.40</span>
+                  <span>9P_Viewer v2.1.46</span>
                   <span>ファイル　　 <strong>原稿モード</strong>　　 画像更新　　 表示設定　　 ウィンドウ　　 タスクバー</span>
                   <span class="sys"><i></i><i></i><i></i></span>
                 </div>
                 <div class="manuscripts">
-                  <div><span>9P_Viewer_DEMO_012.jpg</span><img src="assets/demo/012.webp?v=25" alt="" width="566" height="800" draggable="false"></div>
-                  <div><span>9P_Viewer_DEMO_011.jpg</span><img src="assets/demo/011.webp?v=25" alt="" width="566" height="800" draggable="false"></div>
-                  <div><span>9P_Viewer_DEMO_010.jpg</span><img src="assets/demo/010.webp?v=25" alt="" width="566" height="800" draggable="false"></div>
-                  <div><span>9P_Viewer_DEMO_009.jpg</span><img src="assets/demo/009.webp?v=25" alt="" width="566" height="800" draggable="false"></div>
-                  <div><span>9P_Viewer_DEMO_008.jpg</span><img src="assets/demo/008.webp?v=25" alt="" width="566" height="800" draggable="false"></div>
-                  <div><span>9P_Viewer_DEMO_007.jpg</span><img src="assets/demo/007.webp?v=25" alt="" width="566" height="800" draggable="false"></div>
-                  <div><span>9P_Viewer_DEMO_006.jpg</span><img src="assets/demo/006.webp?v=25" alt="" width="566" height="800" draggable="false"></div>
-                  <div><span>9P_Viewer_DEMO_005.jpg</span><img src="assets/demo/005.webp?v=25" alt="" width="566" height="800" draggable="false"></div>
-                  <div><span>9P_Viewer_DEMO_004.jpg</span><img src="assets/demo/004.webp?v=25" alt="" width="566" height="800" draggable="false"></div>
+                  <div><span>9P_Viewer_DEMO_012.jpg</span><img src="assets/demo/012.webp?v=46" alt="" width="566" height="800" draggable="false"></div>
+                  <div><span>9P_Viewer_DEMO_011.jpg</span><img src="assets/demo/011.webp?v=46" alt="" width="566" height="800" draggable="false"></div>
+                  <div><span>9P_Viewer_DEMO_010.jpg</span><img src="assets/demo/010.webp?v=46" alt="" width="566" height="800" draggable="false"></div>
+                  <div><span>9P_Viewer_DEMO_009.jpg</span><img src="assets/demo/009.webp?v=46" alt="" width="566" height="800" draggable="false"></div>
+                  <div><span>9P_Viewer_DEMO_008.jpg</span><img src="assets/demo/008.webp?v=46" alt="" width="566" height="800" draggable="false"></div>
+                  <div><span>9P_Viewer_DEMO_007.jpg</span><img src="assets/demo/007.webp?v=46" alt="" width="566" height="800" draggable="false"></div>
+                  <div><span>9P_Viewer_DEMO_006.jpg</span><img src="assets/demo/006.webp?v=46" alt="" width="566" height="800" draggable="false"></div>
+                  <div><span>9P_Viewer_DEMO_005.jpg</span><img src="assets/demo/005.webp?v=46" alt="" width="566" height="800" draggable="false"></div>
+                  <div><span>9P_Viewer_DEMO_004.jpg</span><img src="assets/demo/004.webp?v=46" alt="" width="566" height="800" draggable="false"></div>
                 </div>
               </div>
             </div>
@@ -111,18 +114,18 @@
         <p class="flow"><span>同梱のDEMO原稿で、</span><span><span>表示枚数とページ送りを</span><span>試せます。</span></span></p>
       </div>
       <div class="chooser" role="group" aria-label="表示枚数">
-        <button type="button" data-count="3" aria-pressed="false">3<span>枚</span></button><button type="button" data-count="4" aria-pressed="false">4<span>枚</span></button><button type="button" data-count="6" aria-pressed="true">6<span>枚</span></button><button type="button" data-count="9" aria-pressed="false">9<span>枚</span></button><button type="button" data-count="12" aria-pressed="false">12<span>枚</span></button>
+        <button type="button" data-count="2" aria-pressed="false">2<span>枚</span></button><button type="button" data-count="3" aria-pressed="false">3<span>枚</span></button><button type="button" data-count="4" aria-pressed="false">4<span>枚</span></button><button type="button" data-count="6" aria-pressed="true">6<span>枚</span></button><button type="button" data-count="8" aria-pressed="false">8<span>枚</span></button><button type="button" data-count="9" aria-pressed="false">9<span>枚</span></button><button type="button" data-count="10" aria-pressed="false">10<span>枚</span></button><button type="button" data-count="12" aria-pressed="false">12<span>枚</span></button>
       </div>
     </div>
     <div class="book" tabindex="0" role="region" aria-label="DEMOの表示例" aria-describedby="how preview-note">
-      <div class="chrome" aria-hidden="true"><span class="window-name">9P_Viewer v2.1.40</span><span class="app-menus"><span>ファイル</span><strong>原稿モード</strong><span>画像更新</span><span>表示設定</span><span>ウィンドウ</span><span>タスクバー</span></span><span class="sys"><i></i><i></i><i></i></span></div>
+      <div class="chrome" aria-hidden="true"><span class="window-name">9P_Viewer v2.1.46</span><span class="app-menus"><span>ファイル</span><strong>原稿モード</strong><span>画像更新</span><span>表示設定</span><span>ウィンドウ</span><span>タスクバー</span></span><span class="sys"><i></i><i></i><i></i></span></div>
       <div class="pages" id="pages">
-        <div class="leaf spread"><span>9P_Viewer_DEMO_005.jpg</span><img src="assets/demo/005.webp?v=25" width="566" height="800" alt="DEMO 5ページ"></div>
-<div class="leaf"><span>9P_Viewer_DEMO_004.jpg</span><img src="assets/demo/004.webp?v=25" width="566" height="800" alt="DEMO 4ページ"></div>
-<div class="leaf spread"><span>9P_Viewer_DEMO_003.jpg</span><img src="assets/demo/003.webp?v=25" width="566" height="800" alt="DEMO 3ページ"></div>
-<div class="leaf"><span>9P_Viewer_DEMO_002.jpg</span><img src="assets/demo/002.webp?v=25" width="566" height="800" alt="DEMO 2ページ"></div>
-<div class="leaf spread"><span>9P_Viewer_DEMO_001.jpg</span><img src="assets/demo/001.webp?v=25" width="566" height="800" alt="DEMO 1ページ"></div>
-<div class="leaf"><span>9P_Viewer_DEMO_050.jpg</span><img src="assets/demo/050.webp?v=25" width="566" height="800" alt="DEMO 50ページ"></div>
+        <div class="leaf spread"><span>9P_Viewer_DEMO_005.jpg</span><img src="assets/demo/005.webp?v=46" width="566" height="800" alt="DEMO 5ページ"></div>
+<div class="leaf"><span>9P_Viewer_DEMO_004.jpg</span><img src="assets/demo/004.webp?v=46" width="566" height="800" alt="DEMO 4ページ"></div>
+<div class="leaf spread"><span>9P_Viewer_DEMO_003.jpg</span><img src="assets/demo/003.webp?v=46" width="566" height="800" alt="DEMO 3ページ"></div>
+<div class="leaf"><span>9P_Viewer_DEMO_002.jpg</span><img src="assets/demo/002.webp?v=46" width="566" height="800" alt="DEMO 2ページ"></div>
+<div class="leaf spread"><span>9P_Viewer_DEMO_001.jpg</span><img src="assets/demo/001.webp?v=46" width="566" height="800" alt="DEMO 1ページ"></div>
+<div class="leaf"><span>9P_Viewer_DEMO_050.jpg</span><img src="assets/demo/050.webp?v=46" width="566" height="800" alt="DEMO 50ページ"></div>
       </div>
       <div class="controls" id="strip" hidden>
         <button type="button" id="older" aria-label="サムネイルを左へスクロール">‹</button>
@@ -142,10 +145,23 @@
     <p class="flow sample-note" id="preview-note">※ <span>この表示例は簡易版のため、</span><span><span>実際のアプリとは</span><span>操作方法や動作が一部異なります。</span></span></p>
     <noscript>表示枚数の切り替えやページ送りには、このページでJavaScriptを有効にしてください。</noscript>
     </div>
+    <section class="display-guide" aria-labelledby="resolution-title">
+      <h3 id="resolution-title">表示解像度とメモリ使用量</h3>
+      <p>ページをすぐにめくれるよう、フォルダを開くときに全ページの表示用画像を用意します。［表示設定］の［表示解像度］で、画質とメモリ使用量を調整できます。</p>
+      <p class="sample-note">同梱のDEMO画像50枚を開いた場合の目安</p>
+      <dl class="estimates">
+        <div><dt>最軽量</dt><dd>約209 MB</dd></div>
+        <div><dt>軽量</dt><dd>約419 MB</dd></div>
+        <div><dt>標準<span>（初期設定）</span></dt><dd>約838 MB</dd></div>
+        <div><dt>高解像度</dt><dd>約1.68 GB</dd></div>
+        <div><dt>原寸</dt><dd>約5.22 GB</dd></div>
+      </dl>
+      <p class="sample-note">※ 表示用画像のみの推定値です。［このビューアのメモリ使用量］には、サムネイルや比較用画像などを含む、このウィンドウ全体の現在の使用量が表示されます。</p>
+    </section>
     <section class="performance" id="performance" aria-labelledby="performance-title">
       <div class="performance-copy">
-        <h3 id="performance-title">動作時の負荷</h3>
-        <p class="flow"><span>ページ送り中も</span><span><strong>平均CPU使用率は0.5%未満</strong>でした。</span></p>
+        <h3 id="performance-title">過去の動作計測</h3>
+        <p class="flow"><span>v2.1.24の計測では、</span><span>ページ送り中も</span><span><strong>平均CPU使用率は0.5%未満</strong>でした。</span></p>
         <p class="flow"><span>Windows PC 4台で、</span><span>DEMO原稿50枚を9枚ずつ表示し、</span><span>1秒に約5回ページを送りました。</span></p>
       </div>
       <div class="performance-results">
@@ -159,7 +175,7 @@
             <tr><th scope="row">メモリ使用量</th><td>約2.4～2.6GB</td><td>約2.4～2.6GB</td></tr>
           </tbody>
         </table>
-        <p class="flow" id="performance-note"><span>※ v2.1.24 ベースの計測版を使用。</span><span>数値は各PCの平均値です。</span></p>
+        <p class="flow" id="performance-note"><span>※ v2.1.24 ベースの計測版を使用。</span><span>数値は各PCの平均値です。</span><br><span>現行版では画像の保持方法と</span><span>メモリ使用量が変わっています。</span></p>
       </div>
       <a class="performance-pdf" href="files/9P_Viewer_Performance_2.1.24.pdf" target="_blank" rel="noopener" title="別タブで開く" aria-label="詳しい測定結果・動作環境（PDF）を別タブで開く">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
@@ -173,16 +189,16 @@
       <div class="how-row install">
         <div class="instructions">
           <h3 class="flow"><span>初めての方は</span><span>ZIPを展開して、</span><span>Setupを開く</span></h3>
-          <p class="flow"><span><span>ダウンロードしたZIPを</span><span>右クリックして、</span></span><span><strong>［すべて展開］</strong>を選びます。</span><span><span>展開先の <strong>9P_Setup_2.1.40.exe</strong> を</span><span>実行してください。</span></span></p>
-          <p class="flow note"><span>2.1 系からの手動更新は</span><span>［更新する方］から</span><span>Setupをダウンロードし、</span><span><span>9P_Viewer を閉じて</span><span>同じ場所に上書きします。</span></span><span><span>先にアンインストールすると</span><span>設定が消えます。</span></span></p>
+          <p class="flow"><span><span>ダウンロードしたZIPを</span><span>右クリックして、</span></span><span><strong>［すべて展開］</strong>を選びます。</span><span><span>展開先の <strong>9P_Setup_2.1.46.exe</strong> を</span><span>実行してください。</span></span></p>
+          <p class="flow note"><span>2.1 系からの手動更新は</span><span>［更新する方］から</span><span>Setupをダウンロードし、</span><span><span>9P_Viewer をすべて閉じて</span><span>同じ場所に上書きします。</span></span><span><span>先にアンインストールすると</span><span>設定が消えます。</span></span></p>
         </div>
         <div class="art files" aria-label="展開したフォルダの中身。Setupを選択した例" role="img">
           <div class="folder-window">
-            <div class="path"><i class="folder"></i>9P_Viewer_2.1.40<span class="sys"><i></i><i></i><i></i></span></div>
+            <div class="path"><i class="folder"></i>9P_Viewer_2.1.46<span class="sys"><i></i><i></i><i></i></span></div>
             <div class="contents">
               <span><i class="folder"></i>9P_Viewer_DEMO</span>
               <span><i class="folder"></i>単ページチェック用</span>
-              <span class="selected"><img src="assets/9p.png" alt="" width="20" height="20">9P_Setup_2.1.40.exe<i class="pointer"></i></span>
+              <span class="selected"><img src="assets/9p.png" alt="" width="20" height="20">9P_Setup_2.1.46.exe<i class="pointer"></i></span>
               <span><i class="paper-icon"></i>README.txt</span>
             </div>
           </div>
@@ -196,7 +212,7 @@
         </div>
         <div class="art drop" aria-label="「単ページチェック用」フォルダをドラッグすると、青い範囲に「画像フォルダをここにドロップ」と表示されます。" role="img">
           <div class="empty-viewer">
-            <div class="chrome"><span class="window-name">9P_Viewer v2.1.40</span><span class="app-menus"><span>ファイル</span><strong>原稿モード</strong><span>画像更新</span><span>表示設定</span><span>ウィンドウ</span><span>タスクバー</span></span><span class="sys"><i></i><i></i><i></i></span></div>
+            <div class="chrome"><span class="window-name">9P_Viewer v2.1.46</span><span class="app-menus"><span>ファイル</span><strong>原稿モード</strong><span>画像更新</span><span>表示設定</span><span>ウィンドウ</span><span>タスクバー</span></span><span class="sys"><i></i><i></i><i></i></span></div>
             <div class="dropzone"><img src="assets/9P_LOGO_02.png" width="1431" height="432" alt=""><span>画像フォルダをここにドロップ</span></div>
           </div>
           <div class="moving"><i class="folder"></i>単ページチェック用<i class="pointer"></i></div>
@@ -212,7 +228,7 @@
           <p class="flow note"><span>※ 上部の［原稿モード］から</span><span>［通常モード］に切り替えると、</span><span><span>連番に関係なく、</span><span>フォルダ内の画像を</span></span><span>ファイル名順に表示できます。</span></p>
         </div>
         <figure class="art pair" aria-label="表紙の並び方">
-          <div><img loading="lazy" src="assets/demo/003.webp?v=25" width="566" height="800" alt="本文の先頭"><span>003.jpg</span></div><div><img loading="lazy" src="assets/demo/002.webp?v=25" width="566" height="800" alt="表2"><span>002.jpg</span></div><div><img loading="lazy" src="assets/demo/001.webp?v=25" width="566" height="800" alt="表1"><span>001.jpg</span></div><div><img loading="lazy" src="assets/demo/050.webp?v=25" width="566" height="800" alt="表4"><span>050.jpg</span></div>
+          <div><img loading="lazy" src="assets/demo/003.webp?v=46" width="566" height="800" alt="本文の先頭"><span>003.jpg</span></div><div><img loading="lazy" src="assets/demo/002.webp?v=46" width="566" height="800" alt="表2"><span>002.jpg</span></div><div><img loading="lazy" src="assets/demo/001.webp?v=46" width="566" height="800" alt="表1"><span>001.jpg</span></div><div><img loading="lazy" src="assets/demo/050.webp?v=46" width="566" height="800" alt="表4"><span>050.jpg</span></div>
         </figure>
       </div>
       <section class="clip-guide" aria-labelledby="clip-title">
@@ -229,14 +245,14 @@
     <div class="wrap">
       <div class="download-row">
         <div>
-          <h2 id="download-title">9P_Viewer <span>v2.1.40</span></h2>
+          <h2 id="download-title">9P_Viewer <span>v2.1.46</span></h2>
           <p class="flow"><span>公開テスト版　Windows x64</span></p>
           <p class="flow"><span>初回用のZIPには</span><span>DEMO原稿と</span><span>単ページ画像50枚を同梱</span></p>
         </div>
         <div class="download-links">
-          <a class="dl main-dl first-dl" href="https://github.com/9pviewer/9P_Viewer/releases/download/v2.1.40/9P_Viewer_2.1.40.zip"><svg viewBox="0 0 24 24" aria-hidden="true" class="windows"><path fill="currentColor" d="M1 3.8 10.2 2.5v8.8H1zm10.5-1.5L23 .7v10.6H11.5zM1 12.6h9.2v8.9L1 20.2zm10.5 0H23v10.7l-11.5-1.6z"/></svg><span>初めての方</span><small>DEMO同梱・258 MB</small></a>
-          <a class="dl main-dl setup-dl" href="https://raw.githubusercontent.com/9pviewer/9P_Viewer/v2.1.40/9P_Setup_2.1.40.exe" download="9P_Setup_2.1.40.exe"><svg viewBox="0 0 24 24" aria-hidden="true" class="windows"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>更新する方</span><small>Setupのみ・639 KB</small></a>
-          <a class="github-dl" href="https://github.com/9pviewer/9P_Viewer/releases/tag/v2.1.40">GitHubの配布ページはこちら</a>
+          <a class="dl main-dl first-dl" href="https://github.com/9pviewer/9P_Viewer/releases/download/v2.1.46/9P_Viewer_2.1.46.zip"><svg viewBox="0 0 24 24" aria-hidden="true" class="windows"><path fill="currentColor" d="M1 3.8 10.2 2.5v8.8H1zm10.5-1.5L23 .7v10.6H11.5zM1 12.6h9.2v8.9L1 20.2zm10.5 0H23v10.7l-11.5-1.6z"/></svg><span>初めての方</span><small>DEMO同梱・297 MB</small></a>
+          <a class="dl main-dl setup-dl" href="https://raw.githubusercontent.com/9pviewer/9P_Viewer/v2.1.46/9P_Setup_2.1.46.exe" download="9P_Setup_2.1.46.exe"><svg viewBox="0 0 24 24" aria-hidden="true" class="windows"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>更新する方</span><small>Setupのみ・644 KB</small></a>
+          <a class="github-dl" href="https://github.com/9pviewer/9P_Viewer/releases/tag/v2.1.46">GitHubの配布ページはこちら</a>
         </div>
       </div>
       <section class="warnings" id="warnings" aria-labelledby="warning-title">
@@ -261,17 +277,21 @@
         <p class="flow"><span><span><span>配布元（GitHub の</span> <span>9pviewer/9P_Viewer）と</span></span><span><a href="#file">ファイル情報</a>、アプリ名を確認し、</span></span><span>信頼できる場合のみ</span><span>［実行］を選んでください。</span><br><span>ウイルスが検出された場合や、</span><span><span>判断に迷う場合は</span><span>実行しないでください。</span></span></p>
       </section>
       <details id="update">
-        <summary>今回の変更点 <span>v2.1.40</span></summary><div class="inner"><ul>
-        <li class="flow"><span>画像フォルダをドラッグすると、</span><span>ドロップできる範囲が</span><span>青く表示されます。</span></li>
-        <li class="flow"><span>［ファイル］の</span><span>［フォルダを閉じる］で、</span><span>アプリを終了せずに</span><span>起動画面に戻れます。</span></li>
+        <summary>今回の変更点 <span>v2.1.46</span></summary><div class="inner"><ul>
+        <li>表示枚数に2・8・10枚を追加し、2・3・4・6・8・9・10・12枚を選べるようにしました。</li>
+        <li>［表示設定］で表示解像度を5段階から選べます。全ページ分の元ファイルのデータを読み込み後も保持していた処理を見直しました。</li>
+        <li>原稿を更新したあと、Bキーを押している間だけ更新前の画像と比較できます。表示解像度を変えると比較用の画像はリセットされます。</li>
+        <li>［表示設定］→［ページ移動］または Ctrl+G でページ番号を指定できます。［移動速度］は［左右キー移動速度］に名称を変更しました。</li>
+        <li>複数のビューアを開けます。最初のウィンドウだけが前回の状態を復元・保存します。2つ目以降は毎回、初期状態で開きます。</li>
+        <li>サムネイルの縮小表示を改善し、同梱のDEMO原稿も更新しました。</li>
       </ul></div>
       </details>
       <details id="file">
         <summary>ファイル情報</summary>
         <div class="inner">
-      <p class="flow"><span>初回用のZIP　</span><span>9P_Viewer_2.1.40.zip</span></p>
-      <p class="flow"><span>更新用のSetup（ZIPにも同梱）　</span><span><span>9P_Setup_2.1.40.exe</span><span>（639,197 バイト）</span></span></p>
-      <p>インストーラーの SHA-256<br><code>0648413ff2ebfe9c1578d4f48afeaa26985c38af3f38fd3672eacabbae466dd8</code></p>
+      <p class="flow"><span>初回用のZIP　</span><span>9P_Viewer_2.1.46.zip</span></p>
+      <p class="flow"><span>更新用のSetup（ZIPにも同梱）　</span><span><span>9P_Setup_2.1.46.exe</span><span>（644,159 バイト）</span></span></p>
+      <p>インストーラーの SHA-256<br><code>c334a66fb207228dee6900579ad9618dddc45057ceb1cb37bb20f3a4d9c82806</code></p>
     </div>
       </details>
     </div>
